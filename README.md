@@ -13,6 +13,15 @@
 
 Overrides a booted simulator's status bar to the App Store-clean look (9:41, full bars, 100% battery) so screenshots pass review. Wraps `xcrun simctl status_bar`. Stdlib only.
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/CleanStatusBar.git
+cd CleanStatusBar
+```
+
 ## Usage
 
 ```bash
@@ -25,6 +34,10 @@ python3 clean_status_bar.py --about
 
 - Xcode command-line tools (`xcrun simctl`)
 - Xcode command-line tools (`xcrun`)
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
