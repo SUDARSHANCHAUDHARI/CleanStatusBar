@@ -13,6 +13,13 @@
 
 Overrides a booted simulator's status bar to the App Store-clean look (9:41, full bars, 100% battery) so screenshots pass review. Wraps `xcrun simctl status_bar`. Stdlib only.
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="CleanStatusBar screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
