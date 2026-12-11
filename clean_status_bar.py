@@ -21,18 +21,25 @@ ABOUT = ("\n  CleanStatusBar v1.0\n  Author:  Sudarshan Chaudhari\n  Company: Su
 
 
 def sim(*args):
-    return subprocess.run(["xcrun", "simctl", *args], capture_output=True, text=True)
+    try:
+        return subprocess.run(["xcrun", "simctl", *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        sys.exit("  failed: xcrun not found (install Xcode command line tools)")
 
 
 def target(device: str) -> str:
     if not device:
         return "booted"
-    data = json.loads(sim("list", "devices", "available", "--json").stdout).get("devices", {})
+    r = sim("list", "devices", "available", "--json")
+    try:
+        data = json.loads(r.stdout).get("devices", {})
+    except (ValueError, AttributeError):
+        sys.exit(f"  failed: could not list simulators: {r.stderr.strip()}")
     for lst in data.values():
         for d in lst:
-            if d.get("name") == device:
-                return d.get("udid")
-    return "booted"
+            if d.get("name") == device and d.get("udid"):
+                return d["udid"]
+    sys.exit(f"  failed: no available simulator named {device!r}")
 
 
 def main():
@@ -49,11 +56,13 @@ def main():
                 "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
                 "--cellularMode", "active", "--cellularBars", "4",
                 "--batteryState", "charged", "--batteryLevel", "100")
-        print("  ✓ status bar cleaned (9:41, full bars, 100%)" if r.returncode == 0
-              else f"  failed: {r.stderr.strip()}")
+        ok = "  ✓ status bar cleaned (9:41, full bars, 100%)"
     else:
-        sim("status_bar", t, "clear")
-        print("  ✓ status bar override cleared")
+        r = sim("status_bar", t, "clear")
+        ok = "  ✓ status bar override cleared"
+    if r.returncode != 0:
+        sys.exit(f"  failed: {r.stderr.strip()}")
+    print(ok)
 
 
 if __name__ == "__main__":
