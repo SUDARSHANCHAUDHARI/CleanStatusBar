@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-clean_status_bar.py — CleanStatusBar (SudarshanTechLabs)   [UNVERIFIED — test on your Mac]
+clean_status_bar.py — CleanStatusBar (SudarshanTechLabs)
 
 Overrides a booted simulator's status bar to the App Store-clean look (9:41, full bars,
 100% battery) so screenshots pass review. Wraps `xcrun simctl status_bar`. Stdlib only.
@@ -17,7 +17,7 @@ import subprocess
 
 
 ABOUT = ("\n  CleanStatusBar v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def sim(*args):
